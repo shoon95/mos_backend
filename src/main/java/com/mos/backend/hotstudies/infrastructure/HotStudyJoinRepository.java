@@ -16,7 +16,7 @@ public class HotStudyJoinRepository {
 
     public void createOrUpdate(Long studyId, Long count, Duration ttl) {
         String key = generateKey(studyId);
-        Boolean isNew = redisTemplate.opsForValue().setIfAbsent(key, 1L, ttl);
+        Boolean isNew = redisTemplate.opsForValue().setIfAbsent(key, Math.max(count, 0L), ttl);
         if (Boolean.FALSE.equals(isNew)) {
             Long newValue = redisTemplate.opsForValue().increment(key, count);
             if (newValue < 0) {

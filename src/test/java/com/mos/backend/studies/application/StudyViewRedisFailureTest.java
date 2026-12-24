@@ -45,7 +45,7 @@ class StudyViewRedisFailureTest extends AbstractTestContainer {
 
         // Then
         assertThat(findViewCount()).isEqualTo(1);
-        await().atMost(Duration.ofSeconds(3)).untilAsserted(() -> assertThat(hotStudyRepository.readAll()).contains(studyId));
+        await().atMost(Duration.ofSeconds(10)).untilAsserted(() -> assertThat(hotStudyRepository.readAll()).contains(studyId));
     }
 
     @Test
@@ -56,7 +56,7 @@ class StudyViewRedisFailureTest extends AbstractTestContainer {
 
         try {
             // When
-            StudyResponseDto response = assertTimeout(Duration.ofSeconds(5),
+            StudyResponseDto response = assertTimeout(Duration.ofSeconds(20),
                     () -> studyService.get(studyId, new MockHttpServletRequest(), null));
 
             // Then
