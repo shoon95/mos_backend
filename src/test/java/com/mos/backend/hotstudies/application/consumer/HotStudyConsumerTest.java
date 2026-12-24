@@ -7,7 +7,7 @@ import com.mos.backend.hotstudies.application.HotStudyService;
 import com.mos.backend.hotstudies.entity.HotStudyEventType;
 import com.mos.backend.studies.application.event.StudyDeletedEventPayload;
 import com.mos.backend.studies.application.event.StudyViewedEventPayload;
-import com.mos.backend.studyjoins.application.event.StudyJoinEventPayloadWithNotification;
+import com.mos.backend.studyjoins.application.event.StudyJoinEventPayload;
 import com.mos.backend.userstudylikes.application.event.StudyLikeEventPayload;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -55,7 +55,7 @@ class HotStudyConsumerTest {
     static Stream<Arguments> hotStudyEvents() {
         return Stream.of(
                 Arguments.of(HotStudyEventType.VIEW, new Event<>(EventType.STUDY_VIEWED, new StudyViewedEventPayload(HotStudyEventType.VIEW, STUDY_ID))),
-                Arguments.of(HotStudyEventType.JOIN, new Event<>(EventType.STUDY_JOINED, new StudyJoinEventPayloadWithNotification(USER_ID, HotStudyEventType.JOIN, STUDY_ID))),
+                Arguments.of(HotStudyEventType.JOIN, new Event<>(EventType.STUDY_JOINED, new StudyJoinEventPayload(HotStudyEventType.JOIN, STUDY_ID))),
                 Arguments.of(HotStudyEventType.LIKE, new Event<>(EventType.STUDY_LIKED, new StudyLikeEventPayload(HotStudyEventType.LIKE, STUDY_ID))),
                 Arguments.of(HotStudyEventType.DELETE, new Event<>(EventType.STUDY_DELETED, new StudyDeletedEventPayload(HotStudyEventType.DELETE, USER_ID, STUDY_ID)))
         );
